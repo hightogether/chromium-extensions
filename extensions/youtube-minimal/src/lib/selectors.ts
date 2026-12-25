@@ -19,9 +19,9 @@ interface Rules {
 
 const SHORTS_LINK = 'a[href^="/shorts"]';
 const HOME = 'ytd-browse[page-subtype="home"]';
-/** Watch page with no playlist, live chat or open panel next to the video. */
+/** Watch page with no playlist, open chat or open panel next to the video. */
 const EMPTY_SIDE_COLUMN =
-  'ytd-watch-flexy:not([playlist]):not([should-stamp-chat]):not(:has(#secondary [visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]))';
+  'ytd-watch-flexy:not([playlist]):not([live-chat-present-and-expanded]):not(:has(#secondary [visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]))';
 const NOT_POSTS_PAGE = ':not([data-ytm-page="posts"])';
 
 export const RULES: Partial<Record<SettingKey, Rules>> = {
