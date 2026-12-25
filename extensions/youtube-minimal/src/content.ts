@@ -1,4 +1,5 @@
 import { syncAutoplay } from "./features/autoplay";
+import { syncPreviews } from "./features/previews";
 import { redirectShorts } from "./features/shorts";
 import { syncTitle } from "./features/title";
 import { attributeFor, DEFAULTS, isActive, loadSettings, normalize, SETTINGS, type Settings } from "./lib/settings";
@@ -38,6 +39,7 @@ function markPage(): void {
 function runFeatures(): void {
   if (isActive(current, "hideShorts")) redirectShorts();
   syncAutoplay(isActive(current, "stopAutoplay"));
+  syncPreviews(isActive(current, "stopPreviews"));
   syncTitle(isActive(current, "hideNotificationCount"));
 }
 

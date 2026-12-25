@@ -9,6 +9,7 @@ export const SETTINGS = [
   { key: "hideComments", group: "Hide", label: "Comments", default: false },
   { key: "hideNotificationCount", group: "Hide", label: "Notification count", default: false },
   { key: "stopAutoplay", group: "Behavior", label: "Stop autoplay", default: true },
+  { key: "stopPreviews", group: "Behavior", label: "Stop hover previews", default: true },
   { key: "cleanStyle", group: "Behavior", label: "Minimal style", default: true },
 ] as const;
 

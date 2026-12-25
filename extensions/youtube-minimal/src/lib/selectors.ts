@@ -166,12 +166,19 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
   stopAutoplay: {
     hide: ["#movie_player .ytp-autonav-endscreen-countdown-overlay"],
   },
+
+  stopPreviews: {
+    hide: ["ytd-video-preview", "animated-thumbnail-overlay-view-model", "ytd-thumbnail #mouseover-overlay"],
+  },
 };
 
 /** Elements the scripts need to reach, for what CSS cannot do. */
 export const HOOKS = {
   autoplaySwitch: ".ytp-autonav-toggle",
   autoplayState: ".ytp-autonav-toggle-button",
+  previewTrigger:
+    "ytd-video-renderer, ytd-video-renderer > #dismissible, ytd-rich-item-renderer, yt-lockup-view-model, .ytLockupViewModelContentImage, yt-thumbnail-view-model",
+  previewPlayer: "ytd-video-preview",
   watchButtons: "ytd-watch-metadata #actions yt-button-view-model",
   pageManager: "ytd-page-manager",
   browsePage: "ytd-browse",

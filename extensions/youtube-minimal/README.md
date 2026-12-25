@@ -21,6 +21,7 @@ reloading, and are saved in `chrome.storage.sync`.
 | Comments | off | Hides the comments |
 | Notification count | off | On the bell and in the tab title |
 | Stop autoplay | on | Turns off YouTube's own autoplay switch. Playlists still advance |
+| Stop hover previews | on | Videos no longer play, or download, when the mouse is over a thumbnail |
 | Minimal style | on | Monochrome look, gray images and the short side menu |
 
 Player ads are out of scope and are not touched.
@@ -32,7 +33,7 @@ Player ads are out of scope and are not touched.
 - `public/theme.css`: the visual style, with colors and spacing as variables at the top.
 - `src/lib/settings.ts`: the list of settings and their defaults.
 - `src/content.ts`: sets one `data-ytm-*` attribute on `<html>` per active setting.
-- `src/features/`: what CSS cannot do (Shorts redirect, autoplay, tab title).
+- `src/features/`: what CSS cannot do (Shorts redirect, autoplay, previews, tab title).
 - `src/page.ts`: runs in YouTube's own JavaScript world and tags elements that have no stable
   selector (the Clip and Thanks buttons, the Shorts and Store tabs) using YouTube's data.
 
