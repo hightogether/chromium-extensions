@@ -12,6 +12,7 @@ export const SETTINGS = [
   { key: "google", group: "Search engines", label: "Google", default: true },
   { key: "bing", group: "Search engines", label: "Bing", default: true },
   { key: "duckduckgo", group: "Search engines", label: "DuckDuckGo", default: true },
+  { key: "brave", group: "Search engines", label: "Brave", default: true },
   { key: "hideAds", group: "Hide", label: "Sponsored results", default: true },
   { key: "hideAi", group: "Hide", label: "AI answers", default: true },
   { key: "hideAiLinks", group: "Hide", label: "Links to AI chat", hint: "Tabs, buttons and suggestions", default: true },

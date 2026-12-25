@@ -13,7 +13,8 @@
         "https://www.google.com/search?*",
         "https://www.google.es/search?*",
         "https://www.bing.com/search?*",
-        "https://duckduckgo.com/?*"
+        "https://duckduckgo.com/?*",
+        "https://search.brave.com/search?*"
       ],
       "js": ["content.js"],
       "run_at": "document_start"
