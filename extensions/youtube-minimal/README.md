@@ -21,7 +21,7 @@ reloading, and are saved in `chrome.storage.sync`.
 | Comments | off | Hides the comments |
 | Notification count | off | On the bell and in the tab title |
 | Stop autoplay | on | Turns off YouTube's own autoplay switch. Playlists still advance |
-| Minimal style | on | Colors, type, spacing and the short side menu |
+| Minimal style | on | Monochrome look, gray images and the short side menu |
 
 Player ads are out of scope and are not touched.
 
@@ -38,6 +38,9 @@ Player ads are out of scope and are not touched.
 
 ## Decisions
 
+- The look is monochrome: neutral grays, and images in gray until hovered (`--ytm-image`).
+- YouTube's color variables have generated names (`--t3e41...`). If its colors come back after
+  an update, replace those names in the palette block of `theme.css`.
 - The hiding CSS is built from `selectors.ts` and injected at `document_start`, so hidden
   content never flashes. Settings are also cached in `localStorage`, because
   `chrome.storage` is too slow for the first paint.
