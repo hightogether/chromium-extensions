@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "youtube-minimal",
+  "version": "0.1.0",
+  "description": "A calm YouTube: search, subscriptions and the video you came for.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
