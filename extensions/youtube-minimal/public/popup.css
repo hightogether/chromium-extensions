@@ -1,11 +1,12 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #141414);
-  --text: light-dark(#1c1c1b, #ececea);
-  --muted: light-dark(#6e6e6a, #9b9b97);
-  --line: light-dark(#e9e9e7, #2c2c2b);
-  --off: light-dark(#d4d4d1, #454543);
-  --knob: light-dark(#ffffff, #141414);
+  --bg: light-dark(#f8f3e9, #1b1713);
+  --text: light-dark(#2b2620, #ece3d4);
+  --muted: light-dark(#6f6557, #a99d8b);
+  --line: light-dark(#e2d8c6, #3a3228);
+  --off: light-dark(#cfc3ae, #574b3d);
+  --accent: light-dark(#a4472a, #e2936f);
+  --knob: light-dark(#fdfaf3, #1b1713);
 }
 
 * {
@@ -26,6 +27,10 @@ h2 {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
+}
+
+h1 {
+  font: 600 17px/1.3 "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif;
 }
 
 h2 {
@@ -78,7 +83,7 @@ input::before {
 }
 
 input:checked {
-  background: var(--text);
+  background: var(--accent);
 }
 
 input:checked::before {
