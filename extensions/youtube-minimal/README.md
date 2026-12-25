@@ -12,17 +12,17 @@ reloading, and are saved in `chrome.storage.sync`.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Shorts | on | Hides Shorts everywhere and opens `/shorts/ID` in the normal player |
-| Promotions and filler | on | Trending, Explore, news, Playables, surveys, Premium notices, shop cards, community posts |
-| End-of-video suggestions | on | Cards and videos that cover the end of the video |
-| Extra video buttons | on | Thanks, Clip, Join and Download |
-| Home recommendations | off | Leaves only the search box, centered |
-| Related videos | off | Hides them and centers the player |
-| Comments | off | Hides the comments |
-| Notification count | off | On the bell and in the tab title |
+| Hide Shorts | on | Everywhere, and opens `/shorts/ID` in the normal player |
+| Hide filler | on | Trending, Explore, news, Playables, surveys, Premium notices, shop cards, community posts |
+| Stop previews on hover | on | Videos no longer play, or download, when the mouse is over a thumbnail |
+| Hide home recommendations | off | Leaves only the search box, centered |
+| Hide notification count | off | On the bell and in the tab title |
 | Stop autoplay | on | Turns off YouTube's own autoplay switch. Playlists still advance |
-| Stop hover previews | on | Videos no longer play, or download, when the mouse is over a thumbnail |
-| Minimal style | on | Monochrome look, gray images and the short side menu |
+| Hide end suggestions | on | Cards and videos that cover the end of the video |
+| Hide extra buttons | on | Thanks, Clip, Join and Download |
+| Hide related videos | off | Also centers the player |
+| Hide comments | off | Hides the comments |
+| Monochrome style | on | Neutral grays, gray images and the short side menu |
 
 Player ads are out of scope and are not touched.
 

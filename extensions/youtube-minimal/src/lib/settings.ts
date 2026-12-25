@@ -1,17 +1,26 @@
+interface Setting {
+  key: string;
+  group: string;
+  label: string;
+  /** Only when the label alone does not say what changes. */
+  hint?: string;
+  default: boolean;
+}
+
 /** Every setting the popup shows, in order. Add one here and it gets a switch and an attribute. */
 export const SETTINGS = [
-  { key: "hideShorts", group: "Hide", label: "Shorts", default: true },
-  { key: "hidePromos", group: "Hide", label: "Promotions and filler", default: true },
-  { key: "hideEndSuggestions", group: "Hide", label: "End-of-video suggestions", default: true },
-  { key: "hideSecondaryButtons", group: "Hide", label: "Extra video buttons", default: true },
-  { key: "hideHomeFeed", group: "Hide", label: "Home recommendations", default: false },
-  { key: "hideRelated", group: "Hide", label: "Related videos", default: false },
-  { key: "hideComments", group: "Hide", label: "Comments", default: false },
-  { key: "hideNotificationCount", group: "Hide", label: "Notification count", default: false },
-  { key: "stopAutoplay", group: "Behavior", label: "Stop autoplay", default: true },
-  { key: "stopPreviews", group: "Behavior", label: "Stop hover previews", default: true },
-  { key: "cleanStyle", group: "Behavior", label: "Minimal style", default: true },
-] as const;
+  { key: "hideShorts", group: "Browsing", label: "Hide Shorts", default: true },
+  { key: "hidePromos", group: "Browsing", label: "Hide filler", hint: "News, games, surveys, posts, shops", default: true },
+  { key: "stopPreviews", group: "Browsing", label: "Stop previews on hover", default: true },
+  { key: "hideHomeFeed", group: "Browsing", label: "Hide home recommendations", default: false },
+  { key: "hideNotificationCount", group: "Browsing", label: "Hide notification count", default: false },
+  { key: "stopAutoplay", group: "Watching", label: "Stop autoplay", default: true },
+  { key: "hideEndSuggestions", group: "Watching", label: "Hide end suggestions", default: true },
+  { key: "hideSecondaryButtons", group: "Watching", label: "Hide extra buttons", hint: "Thanks, Clip, Join, Download", default: true },
+  { key: "hideRelated", group: "Watching", label: "Hide related videos", default: false },
+  { key: "hideComments", group: "Watching", label: "Hide comments", default: false },
+  { key: "cleanStyle", group: "Appearance", label: "Monochrome style", default: true },
+] as const satisfies readonly Setting[];
 
 export type SettingKey = (typeof SETTINGS)[number]["key"];
 export type Settings = Record<SettingKey | "enabled", boolean>;
