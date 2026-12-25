@@ -9,7 +9,11 @@
   "permissions": ["storage"],
   "content_scripts": [
     {
-      "matches": ["https://www.google.com/search?*", "https://www.google.es/search?*"],
+      "matches": [
+        "https://www.google.com/search?*",
+        "https://www.google.es/search?*",
+        "https://www.bing.com/search?*"
+      ],
       "js": ["content.js"],
       "run_at": "document_start"
     }

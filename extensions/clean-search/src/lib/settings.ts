@@ -10,6 +10,7 @@ interface Setting {
 /** Every switch the popup shows, in order. Add one here and it gets a switch. */
 export const SETTINGS = [
   { key: "google", group: "Search engines", label: "Google", default: true },
+  { key: "bing", group: "Search engines", label: "Bing", default: true },
   { key: "hideAds", group: "Hide", label: "Sponsored results", default: true },
   { key: "hideAi", group: "Hide", label: "AI answers", default: true },
   { key: "hideAiLinks", group: "Hide", label: "Links to AI chat", hint: "Tabs, buttons and suggestions", default: true },
