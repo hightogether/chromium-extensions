@@ -1,8 +1,12 @@
+import { syncAutoplay } from "./features/autoplay";
+import { redirectShorts } from "./features/shorts";
+import { syncTitle } from "./features/title";
 import { attributeFor, DEFAULTS, isActive, loadSettings, normalize, SETTINGS, type Settings } from "./lib/settings";
 import { injectStylesheet } from "./lib/stylesheet";
 
 const CACHE_KEY = "ytm-settings";
 const root = document.documentElement;
+let current = readCache();
 
 /** chrome.storage is asynchronous. This copy lets the first paint use the right settings. */
 function readCache(): Settings {
@@ -30,10 +34,19 @@ function markPage(): void {
   root.setAttribute("data-ytm-page", page);
 }
 
+/** What CSS cannot do. Safe to call at any time and as often as needed. */
+function runFeatures(): void {
+  if (isActive(current, "hideShorts")) redirectShorts();
+  syncAutoplay(isActive(current, "stopAutoplay"));
+  syncTitle(isActive(current, "hideNotificationCount"));
+}
+
 function apply(settings: Settings): void {
+  current = settings;
   for (const { key } of SETTINGS) {
     root.toggleAttribute(attributeFor(key), isActive(settings, key));
   }
+  runFeatures();
 }
 
 function update(settings: Settings): void {
@@ -45,11 +58,16 @@ function update(settings: Settings): void {
 
 injectStylesheet();
 markPage();
-apply(readCache());
+apply(current);
 
 void loadSettings().then(update);
 chrome.storage.onChanged.addListener((_changes, area) => {
   if (area === "sync") void loadSettings().then(update);
 });
 
-document.addEventListener("yt-navigate-finish", markPage);
+document.addEventListener("yt-navigate-finish", () => {
+  markPage();
+  runFeatures();
+});
+// The autoplay switch only exists once the player has loaded. Media events do not bubble.
+document.addEventListener("playing", runFeatures, true);

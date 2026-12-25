@@ -42,9 +42,8 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
       `ytd-grid-video-renderer:has(${SHORTS_LINK})`,
       `ytd-compact-video-renderer:has(${SHORTS_LINK})`,
       `yt-lockup-view-model:has(${SHORTS_LINK})`,
-      // Channel tab and search filter.
+      // Channel tab.
       '[data-ytm-tag="shorts-tab"]',
-      '[data-ytm-tag="shorts-chip"]',
     ],
   },
 
@@ -166,5 +165,4 @@ export const HOOKS = {
   watchButtons: "ytd-watch-metadata #actions yt-button-view-model",
   browsePage: "ytd-browse",
   channelTab: "yt-tab-shape",
-  searchChip: "ytd-search yt-chip-cloud-chip-renderer",
 } as const;
