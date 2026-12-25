@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "clean-search",
+  "version": "0.1.0",
+  "description": "Only real results: no sponsored blocks and no AI answers in your search engine.",
+  "minimum_chrome_version": "123",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "clean-search" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/search?*", "https://www.google.es/search?*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

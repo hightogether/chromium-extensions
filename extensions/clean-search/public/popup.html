@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>clean-search</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <label class="row">
+        <span class="text">
+          <h1>Clean search</h1>
+          <small id="status"></small>
+        </span>
+        <input type="checkbox" role="switch" id="enabled" />
+      </label>
+    </header>
+    <main id="settings">
+      <div id="blocked">
+        <h2><label for="domains">Never show these domains</label></h2>
+        <textarea id="domains" rows="2" placeholder="example.com" spellcheck="false" autocomplete="off"></textarea>
+        <small id="domains-error" role="status"></small>
+      </div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
