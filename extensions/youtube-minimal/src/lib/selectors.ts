@@ -76,6 +76,8 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
       // Premium notices.
       "yt-mealbar-promo-renderer",
       "tp-yt-paper-dialog:has(yt-mealbar-promo-renderer)",
+      // "Turn on your history to get better recommendations", among the related videos.
+      "ytd-watch-flexy ytd-feed-nudge-renderer",
       // Shop cards.
       "ytd-merch-shelf-renderer",
       "ytd-ticket-shelf-renderer",
