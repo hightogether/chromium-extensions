@@ -96,6 +96,7 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
       &${NOT_POSTS_PAGE} ytd-shared-post-renderer,
       &${NOT_POSTS_PAGE} ytd-backstage-post-thread-renderer,
       &${NOT_POSTS_PAGE} ytd-rich-item-renderer:has(ytd-post-renderer),
+      &${NOT_POSTS_PAGE} ytd-shelf-renderer:has(ytd-post-renderer),
       &${NOT_POSTS_PAGE} ytd-item-section-renderer:has(> #contents > ytd-shelf-renderer:only-child ytd-post-renderer) {
         display: none !important;
       }
