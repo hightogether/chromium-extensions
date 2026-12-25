@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    // Each src/*.ts file is bundled separately, so never treat them as sharing a global scope.
+    "moduleDetection": "force",
+    // esbuild compiles files one by one.
+    "isolatedModules": true
+  },
+  // Loads the chrome.* types and keeps tsc from failing when there are no extensions yet.
+  "files": ["node_modules/@types/chrome/index.d.ts"],
+  "include": ["extensions/*/src/**/*.ts"]
+}
