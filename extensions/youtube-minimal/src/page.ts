@@ -13,7 +13,7 @@ const CHANNEL_TABS: [RegExp, string][] = [
   [/\/store$/, "store-tab"],
 ];
 /** YouTube fills the page in stages, so look again a few times instead of observing it. */
-const PASSES_MS = [0, 100, 300, 700, 1500, 3000, 6000];
+const PASSES_MS = [100, 300, 700, 1500, 3000, 6000];
 
 type YouTubeElement = Element & Record<string, any>;
 
@@ -45,12 +45,33 @@ function tagAll(): void {
   tagChannelTabs();
 }
 
+/**
+ * Tags the channel tabs before they are painted. It only watches from the start of a
+ * navigation until the last pass, and most changes are discarded with one cheap check.
+ */
+const tabObserver = new MutationObserver((mutations) => {
+  const addsTabs = mutations.some(({ addedNodes }) =>
+    [...addedNodes].some(
+      (node) => node instanceof Element && (node.matches(HOOKS.channelTab) || node.querySelector(HOOKS.channelTab)),
+    ),
+  );
+  if (addsTabs) tagChannelTabs();
+});
+
+function watchTabs(): void {
+  const pages = document.querySelector(HOOKS.pageManager);
+  if (pages) tabObserver.observe(pages, { childList: true, subtree: true });
+}
+
 let timers: number[] = [];
 
 function schedule(): void {
+  tagAll();
   timers.forEach(clearTimeout);
   timers = PASSES_MS.map((delay) => window.setTimeout(tagAll, delay));
+  timers.push(window.setTimeout(() => tabObserver.disconnect(), PASSES_MS.at(-1)));
 }
 
+document.addEventListener("yt-navigate-start", watchTabs);
 document.addEventListener("yt-navigate-finish", schedule);
 document.addEventListener("yt-page-data-updated", schedule);

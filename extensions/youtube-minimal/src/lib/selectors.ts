@@ -19,6 +19,9 @@ interface Rules {
 
 const SHORTS_LINK = 'a[href^="/shorts"]';
 const HOME = 'ytd-browse[page-subtype="home"]';
+/** Watch page with no playlist, live chat or open panel next to the video. */
+const EMPTY_SIDE_COLUMN =
+  'ytd-watch-flexy:not([playlist]):not([should-stamp-chat]):not(:has(#secondary [visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]))';
 const NOT_POSTS_PAGE = ':not([data-ytm-page="posts"])';
 
 export const RULES: Partial<Record<SettingKey, Rules>> = {
@@ -134,11 +137,15 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
     hide: ["ytd-watch-flexy #related"],
     // Drop the empty column too, unless a playlist, a chat or a side panel is using it.
     css: `
-      & ytd-watch-flexy:not([playlist]):not([should-stamp-chat]):not(:has(#secondary [visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) #secondary {
+      & ${EMPTY_SIDE_COLUMN} #secondary {
         display: none !important;
       }
-      & ytd-watch-flexy:not([playlist]):not([should-stamp-chat]):not(:has(#secondary [visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"])) #columns {
+      & ${EMPTY_SIDE_COLUMN} #columns {
         justify-content: center;
+      }
+      & ${EMPTY_SIDE_COLUMN} #primary {
+        /* Leave room for the title under the player. */
+        max-width: max(640px, calc((100vh - 200px) * 16 / 9));
       }
     `,
   },
@@ -165,6 +172,7 @@ export const HOOKS = {
   autoplaySwitch: ".ytp-autonav-toggle",
   autoplayState: ".ytp-autonav-toggle-button",
   watchButtons: "ytd-watch-metadata #actions yt-button-view-model",
+  pageManager: "ytd-page-manager",
   browsePage: "ytd-browse",
   channelTab: "yt-tab-shape",
 } as const;
