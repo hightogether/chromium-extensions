@@ -5,6 +5,7 @@ import { Hider } from "./lib/hider";
 import { loadSettings, normalize, type Settings } from "./lib/settings";
 
 const CACHE_KEY = "clean-search";
+const COUNT_INTERVAL_MS = 250;
 
 /** chrome.storage is asynchronous. This copy lets the first paint use the right settings. */
 function readCache(): Settings {
@@ -44,9 +45,14 @@ function start(engine: Engine): void {
   });
 
   // The popup connects to know how many blocks are hidden, and only then they are counted.
+  // Counting measures the page, so it is not done on every change.
+  let timer: number | undefined;
   const sendCount = () => {
-    const count = hider.count();
-    for (const port of ports) port.postMessage(count);
+    timer ??= window.setTimeout(() => {
+      timer = undefined;
+      const count = hider.count();
+      for (const port of ports) port.postMessage(count);
+    }, COUNT_INTERVAL_MS);
   };
   chrome.runtime.onConnect.addListener((port) => {
     ports.add(port);

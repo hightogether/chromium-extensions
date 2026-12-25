@@ -3,9 +3,6 @@ import type { Engine } from "./engine";
 import type { HideSetting, Settings } from "./settings";
 import { attributeFor, injectStylesheet, MARK, REVIEW } from "./stylesheet";
 
-/** At most one pass per interval, however busy the page is. */
-const INTERVAL_MS = 150;
-
 /** Applies the settings to the page: CSS for almost everything, marks for the rest. */
 export class Hider {
   private readonly style: HTMLStyleElement;
@@ -13,7 +10,6 @@ export class Hider {
   private settings?: Settings;
   private marked = new Set<Element>();
   private waiting = false;
-  private lastPass = 0;
   /** Called after each pass while someone is interested, that is, while the popup is open. */
   onPass?: () => void;
 
@@ -68,19 +64,14 @@ export class Hider {
     return this.isEngineOn() ? this.settings!.blockedDomains : [];
   }
 
+  /** At most one pass per frame, however busy the page is, and always before it is painted. */
   private schedule(): void {
     if (this.waiting) return;
-    const delay = this.lastPass + INTERVAL_MS - performance.now();
-    if (delay <= 0) {
-      // Still inside the observer callback, so this happens before the change is painted.
-      this.pass();
-      return;
-    }
     this.waiting = true;
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       this.waiting = false;
       this.pass();
-    }, delay);
+    });
   }
 
   private pass(): void {
@@ -88,7 +79,6 @@ export class Hider {
     for (const element of this.marked) if (!next.has(element)) element.removeAttribute(MARK);
     for (const element of next) element.setAttribute(MARK, "");
     this.marked = next;
-    this.lastPass = performance.now();
     this.onPass?.();
   }
 
