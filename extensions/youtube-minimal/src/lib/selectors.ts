@@ -168,7 +168,14 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
   },
 
   stopPreviews: {
-    hide: ["ytd-video-preview", "animated-thumbnail-overlay-view-model", "ytd-thumbnail #mouseover-overlay"],
+    hide: [
+      // The loader is an invisible layer over the thumbnail: left there, it takes the mouse
+      // away from the video and the hover styles (the color coming back) are lost.
+      "ytd-video-preview-loader",
+      "ytd-video-preview",
+      "animated-thumbnail-overlay-view-model",
+      "ytd-thumbnail #mouseover-overlay",
+    ],
   },
 };
 
