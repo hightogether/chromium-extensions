@@ -57,12 +57,17 @@ function createRow(setting: Setting, settings: Settings): HTMLElement {
 
 function bindBrands(settings: Settings): void {
   brands.value = settings.blockedBrands.join("\n");
+  let savedText = brands.value;
   let timer: number | undefined;
 
   const save = async () => {
     clearTimeout(timer);
+    // Closing an untouched popup must not undo a change made somewhere else.
+    const text = brands.value;
+    if (text === savedText) return;
     try {
-      await chrome.storage.sync.set({ blockedBrands: parseBrands(brands.value) });
+      await chrome.storage.sync.set({ blockedBrands: parseBrands(text) });
+      savedText = text;
       brandsError.textContent = "";
     } catch {
       brandsError.textContent = "The list is too long to sync";

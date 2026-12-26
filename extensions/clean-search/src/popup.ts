@@ -57,15 +57,20 @@ function createRow(setting: Setting, settings: Settings): HTMLElement {
 
 function bindDomains(settings: Settings): void {
   domains.value = settings.blockedDomains.join("\n");
+  let savedText = domains.value;
   let timer: number | undefined;
 
   const save = async () => {
     clearTimeout(timer);
-    const lines = domains.value.split(/[\n,]/).filter((line) => line.trim() !== "");
+    // Closing an untouched popup must not undo a change made somewhere else.
+    const text = domains.value;
+    if (text === savedText) return;
+    const lines = text.split(/[\n,]/).filter((line) => line.trim() !== "");
     const valid = lines.map(parseDomain).filter((domain) => domain !== undefined);
     domainsError.textContent = valid.length < lines.length ? "Some lines are not domains" : "";
     try {
       await chrome.storage.sync.set({ blockedDomains: [...new Set(valid)] });
+      savedText = text;
     } catch {
       domainsError.textContent = "The list is too long to sync";
     }
