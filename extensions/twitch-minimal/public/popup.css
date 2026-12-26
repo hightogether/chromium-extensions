@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #111111);
+  --card: light-dark(#f5f5f5, #1c1c1c);
+  --hover: light-dark(#ececec, #262626);
+  --text: light-dark(#111111, #eeeeee);
+  --muted: light-dark(#666666, #9c9c9c);
+  --off: light-dark(#cccccc, #4a4a4a);
+  --knob: light-dark(#ffffff, #111111);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Chrome cuts popups at 600px high, so keep the whole list under that. */
+body {
+  width: 296px;
+  margin: 0;
+  padding: 10px 12px 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+  user-select: none;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 10px 12px 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.card {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.card .row:hover {
+  background: var(--hover);
+}
+
+main {
+  transition: opacity 0.15s ease;
+}
+
+main[inert] {
+  opacity: 0.4;
+}
+
+input {
+  appearance: none;
+  flex: none;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border-radius: 9px;
+  background: var(--off);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+input::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 2px;
+  border-radius: 50%;
+  background: var(--knob);
+  transition: translate 0.15s ease;
+}
+
+input:checked {
+  background: var(--text);
+}
+
+input:checked::before {
+  translate: 14px 0;
+}
+
+input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

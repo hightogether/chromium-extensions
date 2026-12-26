@@ -1,0 +1,211 @@
+import type { SettingKey } from "./settings";
+
+/**
+ * Every Twitch selector used to hide or control something, grouped by setting.
+ * When Twitch changes, this is the file to fix. (Looks live in public/theme.css.)
+ *
+ * - `hide`: elements removed with `display: none` while the setting is on.
+ * - `css`: extra rules for the same setting. `&` stands for <html> with the setting on.
+ *
+ * Never match visible text or aria-labels: they change with the language. Avoid generated
+ * classes too ("Layout-sc-...", "dYBfPS"). In names like "dropsHighlight--aEhSV" only the
+ * last part is generated, so match the start.
+ *
+ * <html> also carries data-twm-page: home | other.
+ */
+interface Rules {
+  hide?: string[];
+  css?: string;
+}
+
+/**
+ * Animation given to elements the scripts must notice. It starts when the element shows up,
+ * so one `animationstart` listener replaces an observer that would run on every chat message.
+ */
+export const APPEARED = "twm-appeared";
+
+/** Set by src/page.ts on chat events and notices, with the type Twitch gives them. */
+export const CHAT_TYPE = "data-twm-chat-type";
+const chatTypes = (types: string[]) => types.map((type) => `[${CHAT_TYPE}="${type}"]`).join(", ");
+
+/** Cards over the chat. Not here, so kept: pinned_chat, poll, prediction, raid, shared_chat... */
+const EXTRA_EVENTS = `:is(${chatTypes([
+  "mw-drop-available",
+  "creator_goal",
+  "community_challenge",
+  "hype_train",
+  "pinata",
+  "promotion",
+  "community_boost",
+  "rocket_boost_opportunity",
+  "community_gift",
+  "community_sub_gift",
+  "social_sharing_badge",
+  "shoutout",
+])}, :has([class*="dropsHighlight--"], [class*="hypeTrain"], [class*="promotionHighlight--"]))`;
+
+/** Notices over the message box. Kept: sharing a resub, moderation, earned badges... */
+const EXTRA_NOTICES = `:is(${chatTypes([
+  "drop",
+  "drop-earned",
+  "wallet-drop",
+  "hype-train-rewards",
+  "multimonth-upsell",
+  "st-promo",
+  "subtember-promo-bits",
+  "bits-badge-tier",
+  "reward-bits-granted",
+  "custom-power-ups-nudge",
+  "category-cheermote-awareness",
+  "clip-live-nudge",
+  "community-points-rewards",
+  "social-sharing-badge",
+  "top-supporter-badge",
+  "weekly-rewards-progress",
+  "weekly-rewards-ftue",
+  "emote-leveling-chest",
+  "emote-leveling-collection",
+  "turn-off-animated-emotes",
+])})`;
+
+const EVENT = ".community-highlight";
+const NOTICE = '[data-test-selector="chat-private-callout-queue__callout-container"]';
+const CHAT_COLUMN = '[data-a-target="right-column-chat-bar"]';
+const CAROUSEL = '[data-a-target="front-page-carousel"]';
+/** Watching a stream or a recording, not the Home, About or Videos tabs of a channel. */
+const WATCHING = ".channel-root--watch";
+const VOD_ENDED = ".autoplay-vod__content-container";
+const VOD_SUGGESTIONS = ".other-vods__container";
+
+export const RULES: Partial<Record<SettingKey, Rules>> = {
+  hideRecommended: {
+    hide: [
+      ...["recommended-channel", "similarity-channel", "popular-channel", "recommended-collab-channel"].map(
+        (name) => `.side-nav-section:has([data-test-selector="${name}"])`,
+      ),
+      // The collapsed menu does not name its links. Only the followed channels have this header.
+      ".side-nav--collapsed .side-nav-section:not(:has(.followed-side-nav-header))",
+    ],
+  },
+
+  hideCarousel: {
+    hide: [CAROUSEL],
+  },
+
+  hidePromos: {
+    hide: [
+      ".top-nav__prime",
+      "#twilight-sticky-footer-root > :has(.upsell-bottom-banner__coolcat)",
+      // Display ads: home, Browse and category pages.
+      '[data-a-target="frontpage-headliner-layout"]',
+      "#headliner",
+      "#directory-banner",
+      "#directory-rectangle",
+    ],
+  },
+
+  hideHomeFeed: {
+    hide: [CAROUSEL, '[data-a-target="front-page-main-content"]'],
+    // Only the search box is left, so move it to the middle of the page.
+    css: `
+      &[data-twm-page="home"] .top-nav__search-container {
+        position: fixed;
+        top: 38vh;
+        left: 50%;
+        width: min(640px, 80vw);
+        max-width: none;
+        transform: translateX(-50%);
+      }
+      &[data-twm-page="home"] .search-box {
+        width: 100%;
+        max-width: none;
+      }
+    `,
+  },
+
+  hideViewerCount: {
+    hide: [
+      // Under the stream.
+      ':has(> [data-a-target="animated-channel-viewers-count"])',
+      // Side menu: keep the red dot.
+      '[data-a-target="side-nav-live-status"] .tw-channel-status-indicator ~ *',
+      // Cards. Recordings use the same label for their length, views and date, so only live ones.
+      ":has(> * > .tw-channel-status-text-indicator) .tw-media-card-stat",
+      ".game-card .tw-card-body > p",
+      '[data-test-selector="search-result-live-channel__viewer-count"]',
+      ".carousel-metadata a ~ p",
+      // Category header: the count and the dot after it, before the followers.
+      ".directory-header-new__info div:has(> h1) + div > :nth-child(-n + 2)",
+    ],
+  },
+
+  stopAutoplay: {
+    // Not `display: none`: src/features/autoplay.ts has to notice it and press its button.
+    css: `
+      & :is(${VOD_ENDED}, ${VOD_SUGGESTIONS}) {
+        visibility: hidden !important;
+      }
+      & ${VOD_ENDED} {
+        animation: ${APPEARED} 1ms;
+      }
+    `,
+  },
+
+  hideSecondaryButtons: {
+    hide: [
+      '[data-a-target="gift-button"]',
+      '[data-a-target="bits-button"]',
+      '[data-a-target="top-nav-get-bits-button"]',
+    ],
+  },
+
+  hideAbout: {
+    hide: [`${WATCHING} #live-channel-about-panel`, `${WATCHING} .channel-panels`],
+  },
+
+  hideChatExtras: {
+    hide: [
+      // Top gifters and cheerers. They are always the first block of the chat.
+      '.chat-room__content > :first-child:has([data-testid^="leaderboard-"], [class*="channelLeaderboard"])',
+      `${EVENT}${EXTRA_EVENTS}`,
+      `${NOTICE}:has(> ${EXTRA_NOTICES})`,
+      // Only ever a hype train or a pinata.
+      ".sticky-community-highlight",
+      // The edge of a second card, drawn behind the first one.
+      ".community-highlight-stack__backlog-card",
+    ],
+    css: `
+      & :is(${EVENT}, ${NOTICE} > *) {
+        animation: ${APPEARED} 1ms;
+      }
+      /* Twitch shows one card at a time. If that one is hidden, show those waiting behind. */
+      & .community-highlight-stack__card:has(${EXTRA_EVENTS}) ${EVENT}:not(${EXTRA_EVENTS}) {
+        display: flex !important;
+      }
+      & .community-highlight-stack__card:not(:has(${EVENT}:not(${EXTRA_EVENTS}))) {
+        display: none !important;
+      }
+    `,
+  },
+
+  hideChat: {
+    hide: [CHAT_COLUMN],
+    // Twitch measures these boxes and resizes the player to match.
+    css: `
+      & .channel-root__player--with-chat,
+      & .channel-root__info--with-chat .channel-info-content,
+      & .persistent-player--theatre {
+        width: 100% !important;
+      }
+    `,
+  },
+};
+
+/** Elements the scripts need to reach, for what CSS cannot do. */
+export const HOOKS = {
+  carousel: CAROUSEL,
+  vodEnded: VOD_ENDED,
+  vodEndedButton: `${VOD_ENDED} button`,
+  chatEvent: EVENT,
+  chatNotice: `${NOTICE} > *`,
+} as const;
