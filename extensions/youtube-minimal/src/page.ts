@@ -58,12 +58,14 @@ const tabObserver = new MutationObserver((mutations) => {
   if (addsTabs) tagChannelTabs();
 });
 
+let timers: number[] = [];
+
 function watchTabs(): void {
+  // Those left from the previous page would stop the observer too soon.
+  timers.forEach(clearTimeout);
   const pages = document.querySelector(HOOKS.pageManager);
   if (pages) tabObserver.observe(pages, { childList: true, subtree: true });
 }
-
-let timers: number[] = [];
 
 function schedule(): void {
   tagAll();
