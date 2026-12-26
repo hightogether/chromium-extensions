@@ -79,6 +79,8 @@ const EXTRA_NOTICES = `:is(${chatTypes([
 const EVENT = ".community-highlight";
 const NOTICE = '[data-test-selector="chat-private-callout-queue__callout-container"]';
 const CHAT_TOP = ".chat-room__content > :first-child";
+/** One row per message, in a live chat and in the chat of a recording. */
+const MESSAGE = ":is(.chat-scrollable-area__message-container > *, .video-chat__message-list-wrapper ul > li)";
 const CHAT_COLUMN = '[data-a-target="right-column-chat-bar"]';
 const CAROUSEL = '[data-a-target="front-page-carousel"]';
 /** Watching a stream or a recording, not the Home, About or Videos tabs of a channel. */
@@ -236,6 +238,15 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
     `,
   },
 
+  easierChat: {
+    // src/features/stripes.ts notices each message. The colors are in public/theme.css.
+    css: `
+      & ${MESSAGE} {
+        animation: ${APPEARED} 1ms;
+      }
+    `,
+  },
+
   hideChat: {
     hide: [CHAT_COLUMN],
     // Twitch measures these boxes and resizes the player to match.
@@ -258,4 +269,5 @@ export const HOOKS = {
   chatExtraPart: `${EVENT} ${EXTRA_PARTS}`,
   chatNotice: `${NOTICE} > *`,
   chatTop: CHAT_TOP,
+  chatMessage: MESSAGE,
 } as const;

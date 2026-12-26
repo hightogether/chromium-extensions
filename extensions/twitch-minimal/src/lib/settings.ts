@@ -18,6 +18,7 @@ export const SETTINGS = [
   { key: "hideSecondaryButtons", group: "Watching", label: "Hide extra buttons", hint: "Gift a sub, Bits", default: true },
   { key: "hideAbout", group: "Watching", label: "Hide About and panels", default: false },
   { key: "hideChatExtras", group: "Chat", label: "Hide chat extras", hint: "Top gifters, Drops, goals, hype trains", default: true },
+  { key: "easierChat", group: "Chat", label: "Easier chat", hint: "Two shades, floats in theater mode", default: true },
   { key: "hideChat", group: "Chat", label: "Hide chat", default: false },
   { key: "cleanStyle", group: "Appearance", label: "Monochrome style", default: true },
 ] as const satisfies readonly Setting[];

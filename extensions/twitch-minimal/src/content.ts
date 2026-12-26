@@ -1,5 +1,6 @@
 import { syncAutoplay } from "./features/autoplay";
 import { syncCarousel } from "./features/carousel";
+import { watchStripes } from "./features/stripes";
 import { attributeFor, DEFAULTS, isActive, loadSettings, normalize, SETTINGS, type Settings } from "./lib/settings";
 import { injectStylesheet } from "./lib/stylesheet";
 
@@ -44,6 +45,7 @@ function update(settings: Settings): void {
 }
 
 injectStylesheet();
+watchStripes();
 markPage();
 apply(readCache());
 

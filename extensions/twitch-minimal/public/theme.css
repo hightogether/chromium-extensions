@@ -255,3 +255,41 @@ html[data-twm-clean-style] body *:not(.video-player, .video-player *, code, pre)
 html[data-twm-clean-style] .vertical-selector__title--big {
   font-size: 1.8rem !important;
 }
+
+/*
+ * Easier chat. A setting of its own, so it cannot use the variables of the monochrome style.
+ */
+html[data-twm-easier-chat] {
+  --twm-chat-stripe: rgb(0 0 0 / 0.06);
+  --twm-chat-glass: rgb(255 255 255 / 0.8);
+  --twm-chat-width: 34rem; /* Twitch's own */
+}
+
+html[data-twm-easier-chat].tw-root--theme-dark {
+  --twm-chat-stripe: rgb(255 255 255 / 0.08);
+  --twm-chat-glass: rgb(17 17 17 / 0.7);
+}
+
+html[data-twm-easier-chat] [data-twm-stripe="odd"] {
+  background-color: var(--twm-chat-stripe);
+}
+
+/* Theater mode: the video takes the whole window and the chat floats over it. */
+html[data-twm-easier-chat]:not([data-twm-hide-chat]):has(.right-column--theatre.right-column--beside:not(.right-column--collapsed)) {
+  & .persistent-player--theatre {
+    width: 100% !important;
+  }
+
+  /* The controls stay clear of the chat, except in fullscreen, where there is no chat. */
+  & .persistent-player--theatre:not(:has(:fullscreen)) .video-player__overlay {
+    width: calc(100% - var(--twm-chat-width)) !important;
+  }
+
+  & .channel-root__right-column {
+    background-color: var(--twm-chat-glass) !important;
+  }
+
+  & :is(.channel-root__right-column > div, .chat-room, .video-chat) {
+    background-color: transparent !important;
+  }
+}
