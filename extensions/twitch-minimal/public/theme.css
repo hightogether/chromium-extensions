@@ -1,0 +1,247 @@
+/*
+ * The visual style. Active only while <html> has data-twm-clean-style, and independent from
+ * what is hidden (that lives in src/lib/selectors.ts). The video, the emotes, the chat badges
+ * and the colors of the names are never restyled.
+ */
+
+/* Monochrome: only black, white and neutral grays. Colors and spacing: change them here. */
+html[data-twm-clean-style],
+html[data-twm-clean-style] .tw-root--theme-light {
+  --twm-bg: #ffffff;
+  --twm-raised: #f5f5f5;
+  --twm-float: #ffffff;
+  --twm-text: #111111;
+  --twm-soft: #444444;
+  --twm-muted: #666666;
+  --twm-line: #e4e4e4;
+  --twm-line-strong: #b8b8b8;
+  --twm-tint: rgb(0 0 0 / 0.06);
+  --twm-tint-strong: rgb(0 0 0 / 0.12);
+  --twm-hover: #333333; /* filled buttons under the pointer */
+  --twm-fill: #2e2e2e; /* behind text that Twitch always paints white */
+  --twm-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --twm-radius: 10px;
+  --twm-image: grayscale(1);
+}
+
+html[data-twm-clean-style].tw-root--theme-dark,
+html[data-twm-clean-style] .tw-root--theme-dark {
+  --twm-bg: #111111;
+  --twm-raised: #1c1c1c;
+  --twm-float: #262626;
+  --twm-text: #eeeeee;
+  --twm-soft: #cfcfcf;
+  --twm-muted: #9c9c9c;
+  --twm-line: #2e2e2e;
+  --twm-line-strong: #555555;
+  --twm-tint: rgb(255 255 255 / 0.08);
+  --twm-tint-strong: rgb(255 255 255 / 0.16);
+  --twm-hover: #cccccc;
+  --twm-image: grayscale(1) brightness(0.9);
+}
+
+/*
+ * Twitch's palette, pointed at ours. Those with "overlay" in the name belong to the player and
+ * other places over a video, and are left alone. Some parts carry their own theme class, and
+ * Twitch repeats the whole palette there.
+ */
+html[data-twm-clean-style],
+html[data-twm-clean-style] :is(.tw-root--theme-light, .tw-root--theme-dark) {
+  /* Surfaces */
+  --color-background-body: var(--twm-bg);
+  --color-background-base: var(--twm-bg);
+  --color-background-alt: var(--twm-raised);
+  --color-background-alt-2: var(--twm-raised);
+  --color-background-float: var(--twm-float);
+  --color-background-input: var(--twm-raised);
+  --color-background-input-focus: var(--twm-raised);
+  --color-background-table-selected: var(--twm-raised);
+  --color-background-accent: var(--twm-fill);
+  --color-background-accent-alt: var(--twm-fill);
+  --color-background-accent-alt-2: var(--twm-fill);
+  --color-background-top-nav: var(--twm-bg);
+  --color-background-brand: var(--twm-fill);
+  --color-background-pill: var(--twm-fill);
+  --color-background-live: var(--twm-fill);
+  --color-background-pill-notification: var(--twm-fill);
+  --color-background-pill-new: var(--twm-muted);
+
+  /* Text and icons */
+  --color-text-base: var(--twm-text);
+  --color-text-alt: var(--twm-text);
+  --color-text-alt-2: var(--twm-muted);
+  --color-text-label: var(--twm-text);
+  --color-text-input: var(--twm-text);
+  --color-text-tag: var(--twm-soft);
+  --color-text-link: var(--twm-text);
+  --color-text-link-hover: var(--twm-text);
+  --color-text-link-focus: var(--twm-text);
+  --color-text-link-active: var(--twm-text);
+  --color-text-link-visited: var(--twm-text);
+  --color-text-brand: var(--twm-text);
+  --color-text-live: var(--twm-muted);
+  --color-text-tab-active: var(--twm-text);
+  --color-fill-brand: var(--twm-muted);
+  --color-fill-live: var(--twm-muted);
+  --color-accent: var(--twm-text);
+
+  /* Main buttons */
+  --color-background-button: var(--twm-text);
+  --color-background-button-active: var(--twm-hover);
+  --color-background-button-focus: var(--twm-hover);
+  --color-background-button-hover: var(--twm-hover);
+  --color-background-button-brand: var(--twm-text);
+  --color-background-button-brand-active: var(--twm-hover);
+  --color-background-button-brand-hover: var(--twm-hover);
+  --color-background-button-primary-default: var(--twm-text);
+  --color-background-button-primary-active: var(--twm-hover);
+  --color-background-button-primary-hover: var(--twm-hover);
+  --color-text-button-primary: var(--twm-bg);
+  --color-border-button: var(--twm-text);
+  --color-border-button-active: var(--twm-text);
+  --color-border-button-focus: var(--twm-text);
+  --color-border-button-hover: var(--twm-text);
+
+  /* Other buttons, tags and rows */
+  --color-background-button-secondary-default: var(--twm-tint);
+  --color-background-button-secondary-hover: var(--twm-tint-strong);
+  --color-background-button-secondary-active: var(--twm-tint-strong);
+  --color-background-button-text-hover: var(--twm-tint);
+  --color-background-button-text-active: var(--twm-tint-strong);
+  --color-background-button-icon-primary-hover: var(--twm-tint);
+  --color-background-button-icon-primary-active: var(--twm-tint-strong);
+  --color-text-button-text: var(--twm-text);
+  --color-text-button-text-focus: var(--twm-text);
+  --color-text-button-text-active: var(--twm-text);
+  --color-background-tag-default: var(--twm-tint);
+  --color-background-tag-hover: var(--twm-tint-strong);
+  --color-background-tag-active: var(--twm-tint-strong);
+  --color-background-interactable-hover: var(--twm-tint);
+  --color-background-interactable-active: var(--twm-tint-strong);
+  --color-background-interactable-selected: var(--twm-fill);
+
+  /* Lines */
+  --color-border-base: var(--twm-line);
+  --color-border-tag: var(--twm-line);
+  --color-border-brand: var(--twm-text);
+  --color-border-brand-decorative: var(--twm-muted);
+  --color-border-interactable-selected: var(--twm-text);
+  --color-border-tab-active: var(--twm-text);
+  --color-border-tab-focus: var(--twm-muted);
+  --color-border-tab-hover: var(--twm-muted);
+  --color-border-input: var(--twm-line);
+  --color-border-input-hover: var(--twm-line-strong);
+  --color-border-input-focus: var(--twm-line-strong);
+
+  /* Switches, checkboxes and progress bars */
+  --color-background-input-checked: var(--twm-text);
+  --color-background-input-checkbox-checked: var(--twm-text);
+  --color-background-input-checkbox-checked-active: var(--twm-hover);
+  --color-background-input-checkbox-checked-hover: var(--twm-hover);
+  --color-border-input-checkbox: var(--twm-line-strong);
+  --color-border-input-checkbox-checked: var(--twm-text);
+  --color-border-input-checkbox-focus: var(--twm-text);
+  --color-background-toggle-handle-checked: var(--twm-text);
+  --color-background-toggle-handle-checked-hover: var(--twm-hover);
+  --color-text-toggle-checked-icon: var(--twm-bg);
+  --color-text-toggle-checked-hover-icon: var(--twm-bg);
+  --color-border-toggle-checked: var(--twm-text);
+  --color-border-toggle-checked-hover: var(--twm-hover);
+  --color-border-toggle-focus: var(--twm-text);
+  --color-background-progress-status: var(--twm-muted);
+  --color-background-progress-countdown-status: var(--twm-muted);
+  --color-background-range-fill: var(--twm-text);
+  --color-border-range-handle: var(--twm-text);
+}
+
+/* Channels can paint the page behind the player with their own color. */
+html[data-twm-clean-style] :is(.channel-root, .side-nav, .top-nav__menu) {
+  background-color: var(--twm-bg) !important;
+}
+
+html[data-twm-clean-style] .side-nav {
+  border-inline-end: 1px solid var(--twm-line);
+}
+
+/* "Live" labels, and the icon next to the number of viewers. */
+html[data-twm-clean-style] .tw-channel-status-text-indicator {
+  background-color: var(--twm-fill) !important;
+  color: #ffffff !important;
+}
+
+html[data-twm-clean-style] :has(> [data-a-target="animated-channel-viewers-count"]) svg {
+  fill: var(--twm-muted) !important;
+}
+
+html[data-twm-clean-style] .navigation-link.active .tw-title {
+  color: var(--twm-text) !important;
+}
+
+html[data-twm-clean-style] .navigation-link__active-indicator {
+  background-color: var(--twm-text) !important;
+}
+
+/* Goals. Polls and predictions keep their colors: they tell the options apart. */
+html[data-twm-clean-style] .about-section [role="progressbar"] > * {
+  background-color: var(--twm-muted) !important;
+}
+
+/* The banner of an offline channel is the background of a box that also holds a video. */
+html[data-twm-clean-style] .channel-root--home .channel-root__player--offline > div {
+  isolation: isolate;
+}
+
+html[data-twm-clean-style] .channel-root--home .channel-root__player--offline > div::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  backdrop-filter: var(--twm-image);
+}
+
+/* Links in running text have no color of their own, so they are underlined. */
+html[data-twm-clean-style] :is(.channel-panels, .about-section, .chat-line__message) a[href^="http"] {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Gray images. They get their color back under the pointer or with keyboard focus. */
+html[data-twm-clean-style] :is(.tw-image, .tw-image-avatar, .channel-panels img):not(.right-column *, .video-player *, .emote-picker *),
+html[data-twm-clean-style] :is(.directory-header-new__banner, [data-a-target="home-link"]) {
+  filter: var(--twm-image);
+  transition: filter 0.2s ease;
+}
+
+html[data-twm-clean-style] :is(
+    article,
+    .tw-card,
+    .tw-avatar,
+    .side-nav-card,
+    .search-result-card,
+    .featured-content-carousel-featured-item,
+    .offline-recommendations-video-card,
+    .channel-panels a
+  ):is(:hover, :focus-within) :is(.tw-image, .tw-image-avatar, img):not(.right-column *, .video-player *),
+html[data-twm-clean-style] :is(.tw-image, .tw-image-avatar, .channel-panels img, .directory-header-new__banner, [data-a-target="home-link"]):is(:hover, :focus-visible) {
+  filter: none !important;
+}
+
+/* No colored corner sliding out from behind a card. */
+html[data-twm-clean-style] .tw-hover-accent-effect > :not(:last-child) {
+  display: none !important;
+}
+
+html[data-twm-clean-style] .tw-hover-accent-effect > :last-child {
+  transform: none !important;
+}
+
+html[data-twm-clean-style] :is(.tw-hover-accent-effect > :last-child, .search-result-card__img-wrapper) {
+  overflow: hidden;
+  border-radius: var(--twm-radius);
+}
+
+/* Typography. The player and its captions keep their own fonts. */
+html[data-twm-clean-style] body,
+html[data-twm-clean-style] body *:not(.video-player, .video-player *, code, pre) {
+  font-family: var(--twm-font) !important;
+}

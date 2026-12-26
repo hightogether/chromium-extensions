@@ -11,7 +11,7 @@ interface Setting {
 export const SETTINGS = [
   { key: "hideRecommended", group: "Browsing", label: "Hide recommended channels", hint: "In the side menu. Followed ones stay", default: true },
   { key: "hideCarousel", group: "Browsing", label: "Hide home carousel", default: true },
-  { key: "hidePromos", group: "Browsing", label: "Hide filler", hint: "Prime offers, sign-up banner, display ads", default: true },
+  { key: "hidePromos", group: "Browsing", label: "Hide filler", hint: "Prime offers, sign-up banner, ads", default: true },
   { key: "hideHomeFeed", group: "Browsing", label: "Hide home recommendations", default: false },
   { key: "hideViewerCount", group: "Browsing", label: "Hide viewer counts", default: false },
   { key: "stopAutoplay", group: "Watching", label: "Stop autoplay", hint: "And suggestions after a recording", default: true },

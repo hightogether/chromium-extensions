@@ -137,6 +137,15 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
       // Category header: the count and the dot after it, before the followers.
       ".directory-header-new__info div:has(> h1) + div > :nth-child(-n + 2)",
     ],
+    // Over the player, one sentence holds the category (a link) and the count (plain text).
+    css: `
+      & [data-test-selector="stream-info-card-component__description"] {
+        font-size: 0 !important;
+      }
+      & [data-test-selector="stream-info-card-component__description"] a {
+        font-size: 1.4rem !important;
+      }
+    `,
   },
 
   stopAutoplay: {
