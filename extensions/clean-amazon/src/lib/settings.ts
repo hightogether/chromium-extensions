@@ -23,19 +23,28 @@ export const SETTINGS = [
 export type SettingKey = (typeof SETTINGS)[number]["key"];
 /** Settings backed by a list of selectors in selectors.ts. */
 export type HideSetting = Extract<SettingKey, `hide${string}`>;
-export type Settings = Record<SettingKey | "enabled", boolean>;
+export type Switches = Record<SettingKey | "enabled", boolean>;
 
-export const DEFAULTS = Object.fromEntries([
-  ["enabled", true],
-  ...SETTINGS.map((setting) => [setting.key, setting.default]),
-]) as Settings;
+export interface Settings extends Switches {
+  /** Products whose title starts with one of these are hidden. */
+  blockedBrands: string[];
+}
 
-/** Keeps only known boolean values and fills the gaps with the defaults. */
+export const DEFAULTS = {
+  ...Object.fromEntries([["enabled", true], ...SETTINGS.map((setting) => [setting.key, setting.default])]),
+  blockedBrands: [],
+} as unknown as Settings;
+
+/** Keeps only known values of the right type and fills the gaps with the defaults. */
 export function normalize(stored: Record<string, unknown>): Settings {
   const settings = { ...DEFAULTS };
   for (const key of Object.keys(DEFAULTS) as (keyof Settings)[]) {
     const value = stored[key];
-    if (typeof value === "boolean") settings[key] = value;
+    if (key === "blockedBrands") {
+      if (Array.isArray(value)) settings[key] = value.filter((item) => typeof item === "string");
+    } else if (typeof value === "boolean") {
+      settings[key] = value;
+    }
   }
   return settings;
 }

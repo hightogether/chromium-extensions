@@ -71,6 +71,30 @@ main[inert] {
   opacity: 0.4;
 }
 
+textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  resize: none;
+}
+
+textarea::placeholder {
+  color: var(--muted);
+}
+
+#brands-error {
+  margin: 4px 12px 0;
+}
+
+#brands-error:empty {
+  display: none;
+}
+
 input {
   appearance: none;
   flex: none;
@@ -102,7 +126,8 @@ input:checked::before {
   translate: 14px 0;
 }
 
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }

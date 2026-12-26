@@ -1,8 +1,11 @@
-import { loadSettings, SETTINGS, type Settings } from "./lib/settings";
+import { parseBrands } from "./lib/brands";
+import { loadSettings, SETTINGS, type Settings, type Switches } from "./lib/settings";
 
 const master = document.querySelector<HTMLInputElement>("#enabled")!;
 const status = document.querySelector<HTMLElement>("#status")!;
 const list = document.querySelector<HTMLElement>("#settings")!;
+const brands = document.querySelector<HTMLTextAreaElement>("#brands")!;
+const brandsError = document.querySelector<HTMLElement>("#brands-error")!;
 
 type Setting = (typeof SETTINGS)[number];
 
@@ -16,7 +19,7 @@ function showStatus(): void {
   else status.textContent = `${hiddenCount} hidden on this page`;
 }
 
-function bind(input: HTMLInputElement, key: keyof Settings, settings: Settings): void {
+function bind(input: HTMLInputElement, key: keyof Switches, settings: Settings): void {
   input.checked = settings[key];
   input.addEventListener("change", () => {
     void chrome.storage.sync.set({ [key]: input.checked });
@@ -33,7 +36,7 @@ function createElement(tag: string, className: string, text: string): HTMLElemen
 function createGroup(title: string): HTMLElement {
   const card = createElement("section", "card", "");
   card.setAttribute("aria-label", title);
-  list.append(createElement("h2", "", title), card);
+  document.querySelector("#blocked")!.before(createElement("h2", "", title), card);
   return card;
 }
 
@@ -50,6 +53,28 @@ function createRow(setting: Setting, settings: Settings): HTMLElement {
 
   row.append(text, input);
   return row;
+}
+
+function bindBrands(settings: Settings): void {
+  brands.value = settings.blockedBrands.join("\n");
+  let timer: number | undefined;
+
+  const save = async () => {
+    clearTimeout(timer);
+    try {
+      await chrome.storage.sync.set({ blockedBrands: parseBrands(brands.value) });
+      brandsError.textContent = "";
+    } catch {
+      brandsError.textContent = "The list is too long to sync";
+    }
+  };
+  brands.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(save, 300);
+  });
+  // The popup closes as soon as it loses focus.
+  brands.addEventListener("blur", save);
+  window.addEventListener("pagehide", save);
 }
 
 /** The content script sends the count now and every time it changes. */
@@ -81,6 +106,7 @@ function render(settings: Settings): void {
   }
 
   bind(master, "enabled", settings);
+  bindBrands(settings);
   master.addEventListener("change", showStatus);
   showStatus();
 }

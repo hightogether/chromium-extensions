@@ -16,9 +16,10 @@ function readCache(): Settings {
   }
 }
 
-function writeCache(settings: Settings): void {
+/** The page can read its own storage, so the list of brands stays out of it. */
+function writeCache({ blockedBrands: _private, ...switches }: Settings): void {
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify(settings));
+    localStorage.setItem(CACHE_KEY, JSON.stringify(switches));
   } catch {
     // Storage is full or blocked: only the first paint is affected.
   }
@@ -27,7 +28,6 @@ function writeCache(settings: Settings): void {
 function apply(settings: Settings): void {
   hider.apply(settings);
   syncCleanLinks(isActive(settings, "cleanLinks"));
-  sendCount();
 }
 
 function update(settings: Settings): void {
@@ -35,14 +35,12 @@ function update(settings: Settings): void {
   writeCache(settings);
 }
 
-// The popup connects to know how many blocks are hidden. Counting measures the page, so the page
-// is only observed and counted while the popup is open.
+// The popup connects to know how many blocks are hidden, and only then they are counted, because
+// counting measures the page.
 const ports = new Set<chrome.runtime.Port>();
-const observer = new MutationObserver(sendCount);
 let timer: number | undefined;
 
 function sendCount(): void {
-  if (ports.size === 0) return;
   timer ??= window.setTimeout(() => {
     timer = undefined;
     const count = hider.count();
@@ -52,12 +50,13 @@ function sendCount(): void {
 
 chrome.runtime.onConnect.addListener((port) => {
   ports.add(port);
-  observer.observe(document.documentElement, { childList: true, subtree: true });
   port.onDisconnect.addListener(() => {
     ports.delete(port);
-    if (ports.size === 0) observer.disconnect();
+    if (ports.size === 0) hider.onPass = undefined;
+    hider.refresh();
   });
-  sendCount();
+  hider.onPass = sendCount;
+  hider.refresh();
 });
 
 apply(readCache());

@@ -15,7 +15,13 @@
         <input type="checkbox" role="switch" id="enabled" />
       </label>
     </header>
-    <main id="settings"></main>
+    <main id="settings">
+      <div id="blocked">
+        <h2><label for="brands">Never show these brands</label></h2>
+        <textarea id="brands" rows="2" placeholder="One per line" spellcheck="false" autocomplete="off"></textarea>
+        <small id="brands-error" role="status"></small>
+      </div>
+    </main>
     <script src="popup.js"></script>
   </body>
 </html>
