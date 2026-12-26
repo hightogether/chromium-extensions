@@ -1,0 +1,88 @@
+import { loadSettings, SETTINGS, type Settings } from "./lib/settings";
+
+const master = document.querySelector<HTMLInputElement>("#enabled")!;
+const status = document.querySelector<HTMLElement>("#status")!;
+const list = document.querySelector<HTMLElement>("#settings")!;
+
+type Setting = (typeof SETTINGS)[number];
+
+/** Undefined when the current tab is not a page the extension works on. */
+let hiddenCount: number | undefined;
+
+function showStatus(): void {
+  list.toggleAttribute("inert", !master.checked);
+  if (!master.checked) status.textContent = "Paused";
+  else if (hiddenCount === undefined) status.textContent = "Open Amazon to see it work";
+  else status.textContent = `${hiddenCount} hidden on this page`;
+}
+
+function bind(input: HTMLInputElement, key: keyof Settings, settings: Settings): void {
+  input.checked = settings[key];
+  input.addEventListener("change", () => {
+    void chrome.storage.sync.set({ [key]: input.checked });
+  });
+}
+
+function createElement(tag: string, className: string, text: string): HTMLElement {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function createGroup(title: string): HTMLElement {
+  const card = createElement("section", "card", "");
+  card.setAttribute("aria-label", title);
+  list.append(createElement("h2", "", title), card);
+  return card;
+}
+
+function createRow(setting: Setting, settings: Settings): HTMLElement {
+  const row = createElement("label", "row", "");
+  const text = createElement("span", "text", setting.label);
+  if ("hint" in setting) text.append(createElement("small", "", setting.hint));
+
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.setAttribute("role", "switch");
+  input.id = setting.key;
+  bind(input, setting.key, settings);
+
+  row.append(text, input);
+  return row;
+}
+
+/** The content script sends the count now and every time it changes. */
+async function watchCount(): Promise<void> {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (tab?.id === undefined) return;
+  const port = chrome.tabs.connect(tab.id);
+  port.onMessage.addListener((count: number) => {
+    hiddenCount = count;
+    showStatus();
+  });
+  port.onDisconnect.addListener(() => {
+    // Reading it stops Chrome from logging an error on pages without the content script.
+    void chrome.runtime.lastError;
+    hiddenCount = undefined;
+    showStatus();
+  });
+}
+
+function render(settings: Settings): void {
+  let card: HTMLElement | undefined;
+  let group = "";
+  for (const setting of SETTINGS) {
+    if (!card || setting.group !== group) {
+      group = setting.group;
+      card = createGroup(group);
+    }
+    card.append(createRow(setting, settings));
+  }
+
+  bind(master, "enabled", settings);
+  master.addEventListener("change", showStatus);
+  showStatus();
+}
+
+void loadSettings().then(render).then(watchCount);

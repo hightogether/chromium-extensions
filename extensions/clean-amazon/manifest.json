@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "clean-amazon",
+  "version": "0.1.0",
+  "description": "Only real products: no sponsored items, no AI and no distractions on Amazon.",
+  "minimum_chrome_version": "123",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "clean-amazon" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.amazon.es/*", "https://www.amazon.com/*"],
+      "exclude_globs": [
+        "*/gp/buy/*",
+        "*/checkout/*",
+        "*/ap/*",
+        "*/gp/css/*",
+        "*/gp/your-account/*",
+        "*/your-orders/*",
+        "*/your-account/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
