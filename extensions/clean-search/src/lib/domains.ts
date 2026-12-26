@@ -9,6 +9,17 @@ export function parseDomain(text: string): string | undefined {
   return /^([\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]{2,}$/u.test(host) ? host : undefined;
 }
 
+/** Links write "españa.es" as "xn--espaa-rta.es", so both forms are compared as the second one. */
+function toAscii(host: string): string {
+  if (/^[a-z\d.-]*$/.test(host)) return host;
+  try {
+    return new URL(`https://${host}`).hostname;
+  } catch {
+    return host;
+  }
+}
+
 export function isBlocked(host: string, blocked: readonly string[]): boolean {
-  return blocked.some((domain) => host === domain || host.endsWith(`.${domain}`));
+  const name = toAscii(host);
+  return blocked.map(toAscii).some((domain) => name === domain || name.endsWith(`.${domain}`));
 }

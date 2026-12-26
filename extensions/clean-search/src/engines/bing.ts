@@ -6,9 +6,10 @@ const AI_PARTS = ".gs_aidisc, .cs_overview_text, .cht_root";
 
 /** Links go through /ck/a, with the real address in base64 after "a1". */
 function decodeLink(link: string | undefined): string | undefined {
-  const encoded = link && new URL(link).searchParams.get("u");
-  if (!encoded?.startsWith("a1")) return undefined;
+  if (!link) return undefined;
   try {
+    const encoded = new URL(link).searchParams.get("u");
+    if (!encoded?.startsWith("a1")) return undefined;
     return atob(encoded.slice(2).replaceAll("-", "+").replaceAll("_", "/"));
   } catch {
     return undefined;
