@@ -32,13 +32,21 @@ export const HIDE: Record<HideSetting, readonly string[]> = {
     ".s-result-item.s-widget.AdHolder",
     ".s-left-ads-item:has(.AdHolder)",
     categoryRow("multi-brand-creative"),
+    // Home: the tiles of the top grid that are ads.
+    '#gwm-dashboard > .gwm-tile:has(.ape-placement [data-is-sponsored-label-active="true"])',
   ],
 
   // Product pages are missing: none has been inspected yet.
   hideSponsoredBlocks: ['[cel_widget_id^="sp-cart-desktop-carousel"]'],
 
-  // TODO: the pages inspected so far, without signing in, show no assistant and no summary.
-  hideAi: [],
+  // The assistant is called Rufus in the code and Alexa on the page. It only shows when signed in.
+  // TODO: the summary of the reviews, which no inspected page shows.
+  hideAi: [
+    // Button in the header menu, its panel, and the "ask" button over the selected text.
+    "#nav-rufus-disco",
+    "#nav-flyout-rufus",
+    "#rufus-ask-rufus-tooltip",
+  ],
 
   // Product pages are missing: none has been inspected yet.
   hideRecommendations: [
