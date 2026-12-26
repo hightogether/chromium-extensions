@@ -28,8 +28,13 @@ export const APPEARED = "twm-appeared";
 export const CHAT_TYPE = "data-twm-chat-type";
 const chatTypes = (types: string[]) => types.map((type) => `[${CHAT_TYPE}="${type}"]`).join(", ");
 
+/** Type for the events only recognized by the class of something inside them. */
+export const EXTRA_TYPE = "extra";
+const EXTRA_PARTS = ':is([class*="dropsHighlight--"], [class*="hypeTrain"], [class*="promotionHighlight--"])';
+
 /** Cards over the chat. Not here, so kept: pinned_chat, poll, prediction, raid, shared_chat... */
 const EXTRA_EVENTS = `:is(${chatTypes([
+  EXTRA_TYPE,
   "mw-drop-available",
   "creator_goal",
   "community_challenge",
@@ -42,7 +47,7 @@ const EXTRA_EVENTS = `:is(${chatTypes([
   "community_sub_gift",
   "social_sharing_badge",
   "shoutout",
-])}, :has([class*="dropsHighlight--"], [class*="hypeTrain"], [class*="promotionHighlight--"]))`;
+])})`;
 
 /** Notices over the message box. Kept: sharing a resub, moderation, earned badges... */
 const EXTRA_NOTICES = `:is(${chatTypes([
@@ -212,7 +217,7 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
       ".community-highlight-stack__backlog-card",
     ],
     css: `
-      & :is(${EVENT}, ${NOTICE} > *) {
+      & :is(${EVENT}, ${EVENT} ${EXTRA_PARTS}, ${NOTICE} > *) {
         animation: ${APPEARED} 1ms;
       }
       /* Twitch shows one card at a time. If that one is hidden, show those waiting behind. */
@@ -244,5 +249,6 @@ export const HOOKS = {
   vodEnded: VOD_ENDED,
   vodEndedButton: `${VOD_ENDED} button`,
   chatEvent: EVENT,
+  chatExtraPart: `${EVENT} ${EXTRA_PARTS}`,
   chatNotice: `${NOTICE} > *`,
 } as const;

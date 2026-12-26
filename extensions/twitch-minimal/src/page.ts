@@ -4,7 +4,7 @@
  * says which is which whatever the language, so this script copies their type to an attribute
  * for the CSS to use. It never changes anything else.
  */
-import { APPEARED, CHAT_TYPE, HOOKS } from "./lib/selectors";
+import { APPEARED, CHAT_TYPE, EXTRA_TYPE, HOOKS } from "./lib/selectors";
 
 /** How far up React's tree to look: the data is a few components above the element. */
 const MAX_STEPS = 12;
@@ -27,7 +27,15 @@ function findType(element: Element): string | undefined {
 
 document.addEventListener("animationstart", ({ animationName, target }) => {
   if (animationName !== APPEARED || !(target instanceof Element)) return;
-  if (!target.matches(`${HOOKS.chatEvent}, ${HOOKS.chatNotice}`)) return;
-  const type = findType(target);
-  if (type) target.setAttribute(CHAT_TYPE, type);
+  if (target.matches(`${HOOKS.chatEvent}, ${HOOKS.chatNotice}`)) {
+    const type = findType(target);
+    if (type) target.setAttribute(CHAT_TYPE, type);
+  }
+  // Without React's data, some extras still give themselves away by class name. This is not done
+  // in the CSS because the rules for the cards would need a `:has()` inside another, which is
+  // not allowed.
+  if (target.matches(HOOKS.chatExtraPart)) {
+    const event = target.closest(HOOKS.chatEvent);
+    if (event && !event.hasAttribute(CHAT_TYPE)) event.setAttribute(CHAT_TYPE, EXTRA_TYPE);
+  }
 });
