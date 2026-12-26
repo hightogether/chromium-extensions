@@ -2,8 +2,7 @@
 
 Only real products on Amazon: no sponsored items, no AI and no distractions.
 
-> **Work in progress.** Search, categories, the cart and the home page work on saved copies of
-> amazon.es. Product pages and the summary of reviews are not covered yet: see "Not confirmed" below.
+> Checked on saved pages of amazon.es, not on the live site yet: see "Not confirmed" below.
 
 Build it with `npm run build -- clean-amazon` and load `dist/clean-amazon`
 (see the [main README](../../README.md)).
@@ -17,10 +16,10 @@ page. Changes apply at once and are saved in `chrome.storage.sync`.
 | --- | --- | --- |
 | Sponsored products | on | Hides them in search and categories. The normal result of the same product stays |
 | Sponsored brands | on | Hides banners, carousels and videos, the ads under the filters and the ad tiles of the home page |
-| Ads around a product | on | Hides the sponsored carousel of the cart. Product pages are pending |
-| AI assistant and summaries | on | Hides the assistant (Rufus, shown as Alexa): button, panel and "ask" tooltip. The summary of reviews is pending |
-| Recommendations | off | Hides the suggestions of the cart and categories, and the history above the footer. Product pages are pending |
-| Prime, card and credit offers | off | Hides the message in the header menu and the banners of the cart. Delivery details stay |
+| Ads around a product | on | Hides sponsored carousels, banners and videos in product pages, and the sponsored carousel of the cart |
+| AI assistant and summaries | on | Hides the assistant (Rufus, shown as Alexa), its suggested questions and the AI summary of the reviews. Customer reviews stay |
+| Recommendations | off | Hides "Bought together" and similar carousels in product pages, the cart and categories, and the history above the footer |
+| Prime, card and credit offers | off | Hides the message in the header menu and Amazon's own banners in product pages and the cart. Delivery details stay |
 | Simple home page | off | Leaves only the header and its search box |
 | Clean product links | off | Leaves `/dp/ID` with the chosen variant and seller |
 | Review mode | off | Fades and outlines what would be hidden, to spot mistakes |
@@ -54,15 +53,17 @@ Add its address to `matches` in `manifest.json`. It is the only place with domai
 - The switches are also cached in `localStorage` for the first paint. The brands are not, because
   Amazon could read them there.
 
+- "Highlights" in product pages stays. Amazon says it is a summary of the product details, but does
+  not label it as AI.
+
 ## Not confirmed
 
-The selectors come from pages of amazon.es saved without signing in (home, three searches, a
-category and the cart), plus a home page saved signed in. Still to check:
+The selectors come from saved pages of amazon.es: home, three searches, a category, the cart and two
+product pages, one with colors and one with sizes. Still to check:
 
-- Product pages: no selectors yet.
-- AI: no selector yet for the summary of reviews. The assistant was only seen closed, on the home
-  page of a signed-in user. If it was left docked, Amazon may keep its space at the side.
+- The real pages of amazon.com, and the live site: changing filters or pages without reloading,
+  blocks that load late, and clean links while choosing a variant.
+- Card and credit offers in product pages: none was shown, so they have no selector.
+- The assistant was only seen closed. If it was left docked, Amazon may keep its space at the side.
 - Home page: whether the grid closes the gap left by an ad tile, because that page was saved
   without its styles.
-- The real pages of amazon.com, and the live site: changing filters or pages without
-  reloading, blocks that load late, and clean links while choosing a variant.
