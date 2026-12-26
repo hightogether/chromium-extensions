@@ -101,6 +101,20 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
       "#headliner",
       "#directory-banner",
       "#directory-rectangle",
+      // The goals of the channel, under the stream.
+      ".about-section__actions",
+      // Offers between the stream and the About panel (discounts, Turbo, Prime, Bits...). They
+      // have no name of their own, but the box always comes first, before the real content.
+      "#live-channel-stream-information ~ div > div:first-child:not(:last-child)",
+      // Offers above the chat. The last box stays: Twitch moves the stream there during some ads.
+      ".chat-shell div:has(+ .stream-chat) > :not(:last-child)",
+      // Sponsored decoration of a channel.
+      '[class*="channel-skins-banner__"]',
+      '[class*="channel-skins-ribbon__"]',
+      '[data-test-selector^="channel-skins-"]',
+      // Campaigns across the top of the site. Account notices there have no such images.
+      'div:has(+ .top-nav):has([class*="decorationImage--"], [class*="coverImage--"])',
+      '.top-nav ~ div:not(:has(main)):has([class*="decorationImage--"], [class*="coverImage--"])',
     ],
   },
 

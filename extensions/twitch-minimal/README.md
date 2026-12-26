@@ -14,7 +14,7 @@ reloading, and are saved in `chrome.storage.sync`.
 | --- | --- | --- |
 | Hide recommended channels | on | Side menu, including "Viewers of X also watch". Followed channels stay |
 | Hide home carousel | on | Also keeps its video paused |
-| Hide filler | on | Prime offers, the sign-up banner and display ads in home, Browse and search |
+| Hide filler | on | Prime offers, the sign-up banner, display ads, sponsored banners, offers around the stream and the channel's goals |
 | Hide home recommendations | off | Leaves only the search box, centered |
 | Hide viewer counts | off | Side menu, cards, search, category pages and the stream itself |
 | Stop autoplay | on | Cancels the countdown after a recording and hides the suggestions |
@@ -57,5 +57,5 @@ Player ads are out of scope and are not touched.
 ## Testing
 
 Tested on the live site without an account, and then used with one without problems. Hype trains,
-goals and polls were only tested with simulated events, and no display ad showed up during the
-tests, so look there first if something slips through.
+goals in the chat, polls, sponsored banners and offers were only tested with simulated elements, and
+no display ad showed up during the tests, so look there first if something slips through.
