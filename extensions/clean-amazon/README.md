@@ -2,8 +2,8 @@
 
 Only real products on Amazon: no sponsored items, no AI and no distractions.
 
-> **Work in progress: it does not hide anything yet.** Every list in `src/lib/selectors.ts` is
-> empty until its selectors are checked on real Amazon pages.
+> **Work in progress.** Search, categories, the cart and the home page work on saved copies of
+> amazon.es. Product pages and AI features are not covered yet: see "Not confirmed" below.
 
 Build it with `npm run build -- clean-amazon` and load `dist/clean-amazon`
 (see the [main README](../../README.md)).
@@ -13,24 +13,24 @@ Build it with `npm run build -- clean-amazon` and load `dist/clean-amazon`
 The popup has a main switch, one switch per setting and how many blocks are hidden on the current
 page. Changes apply at once and are saved in `chrome.storage.sync`.
 
-| Setting | Default | Status | What it does |
-| --- | --- | --- | --- |
-| Sponsored products | on | needs selectors | Hides them in search and categories |
-| Sponsored brands | on | needs selectors | Hides banners, carousels and videos |
-| Ads around a product | on | needs selectors | Hides sponsored blocks in product pages and the cart |
-| AI assistant and summaries | on | needs selectors | Customer reviews stay |
-| Recommendations | off | needs selectors | Hides "Bought together", history and similar carousels |
-| Prime, card and credit offers | off | needs selectors | Delivery details stay |
-| Simple home page | off | needs selectors | Leaves only the header and its search box |
-| Clean product links | off | not tried on Amazon | Leaves `/dp/ID` with the chosen variant and seller |
-| Review mode | off | needs selectors | Fades and outlines what would be hidden |
-
-Still to do: the list of brands to never show.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Sponsored products | on | Hides them in search and categories. The normal result of the same product stays |
+| Sponsored brands | on | Hides banners, carousels and videos, and the ads under the filters |
+| Ads around a product | on | Hides the sponsored carousel of the cart. Product pages are pending |
+| AI assistant and summaries | on | **Does nothing yet** |
+| Recommendations | off | Hides the suggestions of the cart and categories, and the history above the footer. Product pages are pending |
+| Prime, card and credit offers | off | Hides the message in the header menu and the banners of the cart. Delivery details stay |
+| Simple home page | off | Leaves only the header and its search box |
+| Clean product links | off | Leaves `/dp/ID` with the chosen variant and seller |
+| Review mode | off | Fades and outlines what would be hidden, to spot mistakes |
+| Never show these brands | empty | One per line. Hides search and category products whose title starts with one |
 
 ## Where things are
 
 - `src/lib/selectors.ts`: **every selector, grouped by setting. When Amazon changes, fix it here.**
 - `src/lib/hider.ts`: applies the settings to the page and counts what is hidden.
+- `src/lib/brands.ts`: reads the list of brands and compares it with a title.
 - `src/lib/stylesheet.ts`: turns the selectors into CSS, for both hiding and review mode.
 - `src/lib/settings.ts`: the list of settings and their defaults.
 - `src/features/cleanLinks.ts`: the product addresses.
@@ -42,9 +42,24 @@ Add its address to `matches` in `manifest.json`. It is the only place with domai
 ## Decisions
 
 - Hiding a real product is worse than missing an ad, so every selector needs a mark that only the
-  ad has.
+  ad has. No selector depends on visible text, so the language does not matter.
+- Everything is CSS injected at `document_start`, so nothing flashes and late blocks are covered.
+  JavaScript only handles the brands.
+- Amazon has no field with the brand, so only the start of the title counts. "Case for Sony" is not
+  a Sony product, and "Soundcore by Anker" is found as Soundcore, not as Anker.
 - Sign-in, checkout, order and account pages are left out with `exclude_globs`, which do not depend
-  on the country. The list still has to be checked against the real addresses.
+  on the country.
 - Links are cleaned when they are clicked or focused, so the page is not watched for them.
-- The page is only observed while the popup is open, to keep the count up to date.
-- The switches are also cached in `localStorage` for the first paint.
+- The page is only observed if there are blocked brands or the popup is open.
+- The switches are also cached in `localStorage` for the first paint. The brands are not, because
+  Amazon could read them there.
+
+## Not confirmed
+
+The selectors come from pages of amazon.es saved without signing in (home, three searches, a
+category and the cart). Still to check:
+
+- Product pages: no selectors yet.
+- AI: the saved pages show no assistant and no review summary, so there are no selectors yet.
+- amazon.com, pages with a signed-in user, and the live site: changing filters or pages without
+  reloading, blocks that load late, and clean links while choosing a variant.
