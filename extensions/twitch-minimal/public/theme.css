@@ -64,7 +64,7 @@ html[data-twm-clean-style] :is(.tw-root--theme-light, .tw-root--theme-dark) {
   --color-background-pill: var(--twm-fill);
   --color-background-live: var(--twm-fill);
   --color-background-pill-notification: var(--twm-fill);
-  --color-background-pill-new: var(--twm-muted);
+  --color-background-pill-new: #cccccc; /* its text is always black */
 
   /* Text and icons */
   --color-text-base: var(--twm-text);
@@ -244,4 +244,9 @@ html[data-twm-clean-style] :is(.tw-hover-accent-effect > :last-child, .search-re
 html[data-twm-clean-style] body,
 html[data-twm-clean-style] body *:not(.video-player, .video-player *, code, pre) {
   font-family: var(--twm-font) !important;
+}
+
+/* The system font is wider than Twitch's, and long names no longer fit in these buttons. */
+html[data-twm-clean-style] .vertical-selector__title--big {
+  font-size: 1.8rem !important;
 }

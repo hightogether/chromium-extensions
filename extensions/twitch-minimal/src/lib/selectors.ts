@@ -132,7 +132,7 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
       // Cards. Recordings use the same label for their length, views and date, so only live ones.
       ":has(> * > .tw-channel-status-text-indicator) .tw-media-card-stat",
       ".game-card .tw-card-body > p",
-      '[data-test-selector="search-result-live-channel__viewer-count"]',
+      '[data-test-selector^="search-result-"][data-test-selector$="__viewer-count"]',
       ".carousel-metadata a ~ p",
       // Category header: the count and the dot after it, before the followers.
       ".directory-header-new__info div:has(> h1) + div > :nth-child(-n + 2)",
@@ -144,6 +144,13 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
       }
       & [data-test-selector="stream-info-card-component__description"] a {
         font-size: 1.4rem !important;
+      }
+      /* Related channels in the search page: loose text after the category. */
+      & .search-result-related-live-channels__row-container :has(> div > p > a[href^="/directory/category/"]) {
+        font-size: 0 !important;
+      }
+      & .search-result-related-live-channels__row-container :has(> div > p > a[href^="/directory/category/"]) > * {
+        font-size: 1.3rem;
       }
     `,
   },
