@@ -54,8 +54,8 @@ Player ads are out of scope and are not touched.
 - The collapsed side menu does not say which channels are recommended, so everything outside the
   followed channels is hidden there.
 
-## Not checked yet
+## Testing
 
-Tested on the live site without an account. These need one, and their names come from Twitch's
-own code: the list of followed channels, channel points, the subscription menus, and the notices
-only shown to signed-in viewers. Hype trains, goals and polls were tested with simulated events.
+Tested on the live site without an account, and then used with one without problems. Hype trains,
+goals and polls were only tested with simulated events, and no display ad showed up during the
+tests, so look there first if something slips through.
