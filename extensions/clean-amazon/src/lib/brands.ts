@@ -1,6 +1,9 @@
-/** Lower case, without accents and with single spaces: "  Señor  Café" -> "senor cafe". */
+/**
+ * Lower case, without accents, with straight apostrophes and single spaces:
+ * "  Señor  Café" -> "senor cafe". NFD and not NFKD, which would turn "Sony™" into "SonyTM".
+ */
 function simplify(text: string): string {
-  return text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
+  return text.normalize("NFD").replace(/\p{M}/gu, "").replace(/’/g, "'").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 /** One brand per line or separated by commas, without repeats. */
