@@ -36,20 +36,31 @@ export const HIDE: Record<HideSetting, readonly string[]> = {
     '#gwm-dashboard > .gwm-tile:has(.ape-placement [data-is-sponsored-label-active="true"])',
   ],
 
-  // Product pages are missing: none has been inspected yet.
-  hideSponsoredBlocks: ['[cel_widget_id^="sp-cart-desktop-carousel"]'],
+  hideSponsoredBlocks: [
+    '[cel_widget_id^="sp-cart-desktop-carousel"]',
+    // Product page: carousels, brand banners and videos, and the banners around the details.
+    '#dp [cel_widget_id^="desktop-dp-sims"]:has([class*="_sponsored_label"])',
+    '#dp [id^="sims-"][id*="_feature_div"] > [cel_widget_id]:has([data-is-sponsored-label-active="true"])',
+    '#dp .ape-placement:has([id^="ad-feedback-text"])',
+  ],
 
   // The assistant is called Rufus in the code and Alexa on the page. It only shows when signed in.
-  // TODO: the summary of the reviews, which no inspected page shows.
   hideAi: [
     // Button in the header menu, its panel, and the "ask" button over the selected text.
     "#nav-rufus-disco",
     "#nav-flyout-rufus",
     "#rufus-ask-rufus-tooltip",
+    // Product page: suggested questions next to the images and above the reviews.
+    "#nile-inline_feature_div",
+    "#nile-inline-btf_feature_div",
+    // "Customers say". The reviews, their photos and the stars are in other blocks.
+    '[data-testid="dp-reviews-btf-review-highlights-placement"]:has([data-testid="ai-disclaimer"])',
   ],
 
-  // Product pages are missing: none has been inspected yet.
   hideRecommendations: [
+    // Product page: bought together, and what other customers bought or saw.
+    '#dp [cel_widget_id^="p13n-desktop-sims-fbt"]',
+    '#dp [cel_widget_id^="p13n-desktop-carousel"]',
     // Cart: the list under the checkout button.
     "#sc-rec-right",
     categoryRow("handsfree-browse_OctopusRecommendForYouAsin"),
@@ -63,6 +74,9 @@ export const HIDE: Record<HideSetting, readonly string[]> = {
     // Cart: banner above the list and Prime offer. The delivery message is in another block.
     "#sc-new-upsell",
     "#sc-primeupsell-widget",
+    // Product page: Amazon's own banners, above the product and under its details.
+    '#dp [cel_widget_id^="universal-detail-ilm-card"]',
+    '#dp [cel_widget_id^="universal-hero-quick-promo"]',
   ],
 
   hideHomeFeed: [`${HOME} > #gwm-Deck`, `${HOME} > #rhf`, `${HOME} > #navFooter`],
