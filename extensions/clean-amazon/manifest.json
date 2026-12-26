@@ -16,8 +16,9 @@
         "*/ap/*",
         "*/gp/css/*",
         "*/gp/your-account/*",
-        "*/your-orders/*",
-        "*/your-account/*"
+        "*/your-orders*",
+        "*/your-account*",
+        "*/hz/mycd/*"
       ],
       "js": ["content.js"],
       "run_at": "document_start"
