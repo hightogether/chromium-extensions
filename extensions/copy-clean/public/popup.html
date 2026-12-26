@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>copy-clean</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Copy clean</h1>
+      <small id="status"></small>
+    </header>
+    <main>
+      <section id="page" hidden>
+        <p id="link" class="card"></p>
+        <h2>Copy as</h2>
+        <div id="formats" class="card"></div>
+      </section>
+      <h2>Settings</h2>
+      <div class="card">
+        <label class="row">
+          <span class="text">Preferred format<small id="shortcut"></small></span>
+          <select id="preferred"></select>
+        </label>
+      </div>
+      <h2><label for="params">Also remove these parameters</label></h2>
+      <textarea id="params" rows="2" placeholder="One per line, like ref or promo_*" spellcheck="false" autocomplete="off"></textarea>
+      <small id="params-error" role="status"></small>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
