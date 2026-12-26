@@ -2,7 +2,7 @@
 
 Only real products on Amazon: no sponsored items, no AI and no distractions.
 
-> Checked on saved pages of amazon.es, not on the live site yet: see "Not confirmed" below.
+> Checked on amazon.es. It also runs on amazon.com, but its real pages have not been checked.
 
 Build it with `npm run build -- clean-amazon` and load `dist/clean-amazon`
 (see the [main README](../../README.md)).
@@ -58,12 +58,9 @@ Add its address to `matches` in `manifest.json`. It is the only place with domai
 
 ## Not confirmed
 
-The selectors come from saved pages of amazon.es: home, three searches, a category, the cart and two
-product pages, one with colors and one with sizes. Still to check:
+The selectors come from saved pages of amazon.es (home, three searches, a category, the cart and two
+product pages), and the result was then checked by hand on the live site. Still to check:
 
-- The real pages of amazon.com, and the live site: changing filters or pages without reloading,
-  blocks that load late, and clean links while choosing a variant.
+- The real pages of amazon.com.
 - Card and credit offers in product pages: none was shown, so they have no selector.
 - The assistant was only seen closed. If it was left docked, Amazon may keep its space at the side.
-- Home page: whether the grid closes the gap left by an ad tile, because that page was saved
-  without its styles.
