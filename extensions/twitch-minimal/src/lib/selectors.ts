@@ -191,6 +191,13 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
 
   hideAbout: {
     hide: [`${WATCHING} #live-channel-about-panel`, `${WATCHING} .channel-panels`],
+    // Twitch puts a black box twice the size of the player behind it. The About section used to
+    // cover what sticks out below.
+    css: `
+      & ${WATCHING} .channel-root__player {
+        overflow: clip;
+      }
+    `,
   },
 
   hideChatExtras: {
