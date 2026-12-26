@@ -1,5 +1,6 @@
+import { syncCleanLinks } from "./features/cleanLinks";
 import { Hider } from "./lib/hider";
-import { loadSettings, normalize, type Settings } from "./lib/settings";
+import { isActive, loadSettings, normalize, type Settings } from "./lib/settings";
 
 const CACHE_KEY = "clean-amazon";
 const COUNT_INTERVAL_MS = 250;
@@ -25,6 +26,7 @@ function writeCache(settings: Settings): void {
 
 function apply(settings: Settings): void {
   hider.apply(settings);
+  syncCleanLinks(isActive(settings, "cleanLinks"));
   sendCount();
 }
 
