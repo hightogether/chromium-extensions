@@ -1,0 +1,6 @@
+{
+  // The tests run in Node. Its types are kept away from the extensions, which run in the browser.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node", "chrome"] },
+  "include": ["extensions/*/test/**/*.ts"]
+}

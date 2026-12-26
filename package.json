@@ -3,10 +3,12 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "test": "node scripts/test.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",
+    "@types/node": "^20.19.43",
     "esbuild": "^0.28.2",
     "typescript": "^7.1.2"
   }
