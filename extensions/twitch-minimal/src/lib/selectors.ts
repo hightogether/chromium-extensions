@@ -28,6 +28,9 @@ export const APPEARED = "twm-appeared";
 export const CHAT_TYPE = "data-twm-chat-type";
 const chatTypes = (types: string[]) => types.map((type) => `[${CHAT_TYPE}="${type}"]`).join(", ");
 
+/** Type for the rotating block on top of the chat: top gifters, cheerers and gift offers. */
+export const LEADERBOARD_TYPE = "leaderboard";
+
 /** Type for the events only recognized by the class of something inside them. */
 export const EXTRA_TYPE = "extra";
 const EXTRA_PARTS = ':is([class*="dropsHighlight--"], [class*="hypeTrain"], [class*="promotionHighlight--"])';
@@ -75,6 +78,7 @@ const EXTRA_NOTICES = `:is(${chatTypes([
 
 const EVENT = ".community-highlight";
 const NOTICE = '[data-test-selector="chat-private-callout-queue__callout-container"]';
+const CHAT_TOP = ".chat-room__content > :first-child";
 const CHAT_COLUMN = '[data-a-target="right-column-chat-bar"]';
 const CAROUSEL = '[data-a-target="front-page-carousel"]';
 /** Watching a stream or a recording, not the Home, About or Videos tabs of a channel. */
@@ -207,8 +211,10 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
 
   hideChatExtras: {
     hide: [
-      // Top gifters and cheerers. They are always the first block of the chat.
-      '.chat-room__content > :first-child:has([data-testid^="leaderboard-"], [class*="channelLeaderboard"])',
+      // Top gifters, cheerers and gift offers, which take turns on top of the chat. The offers
+      // have no name in the page, so src/page.ts recognizes the block.
+      `${CHAT_TOP}[${CHAT_TYPE}="${LEADERBOARD_TYPE}"]`,
+      `${CHAT_TOP}:has([data-testid^="leaderboard-"], [class*="channelLeaderboard"])`,
       `${EVENT}${EXTRA_EVENTS}`,
       `${NOTICE}:has(> ${EXTRA_NOTICES})`,
       // Only ever a hype train or a pinata.
@@ -217,7 +223,7 @@ export const RULES: Partial<Record<SettingKey, Rules>> = {
       ".community-highlight-stack__backlog-card",
     ],
     css: `
-      & :is(${EVENT}, ${EVENT} ${EXTRA_PARTS}, ${NOTICE} > *) {
+      & :is(${EVENT}, ${EVENT} ${EXTRA_PARTS}, ${NOTICE} > *, ${CHAT_TOP}, ${CHAT_TOP} button) {
         animation: ${APPEARED} 1ms;
       }
       /* Twitch shows one card at a time. If that one is hidden, show those waiting behind. */
@@ -251,4 +257,5 @@ export const HOOKS = {
   chatEvent: EVENT,
   chatExtraPart: `${EVENT} ${EXTRA_PARTS}`,
   chatNotice: `${NOTICE} > *`,
+  chatTop: CHAT_TOP,
 } as const;
