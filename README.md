@@ -6,6 +6,7 @@ A collection of my personal Chrome extensions, written in TypeScript.
 
 | Extension | What it does | Works on | Chrome |
 | --- | --- | --- | --- |
+| [clean-amazon](extensions/clean-amazon/README.md) | Only real products: no sponsored items and no AI (in progress, hides nothing yet) | Amazon (`.es` and `.com`) | 123+ |
 | [clean-search](extensions/clean-search/README.md) | Leaves only real results: no sponsored blocks and no AI answers | Google (`.com` and `.es`), Bing, DuckDuckGo, Brave Search | 123+ |
 | [youtube-minimal](extensions/youtube-minimal/README.md) | A calm YouTube: no Shorts, filler or autoplay, in a monochrome style | YouTube | 111+ |
 
