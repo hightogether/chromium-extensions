@@ -1,3 +1,5 @@
+import { syncAutoplay } from "./features/autoplay";
+import { syncCarousel } from "./features/carousel";
 import { attributeFor, DEFAULTS, isActive, loadSettings, normalize, SETTINGS, type Settings } from "./lib/settings";
 import { injectStylesheet } from "./lib/stylesheet";
 
@@ -29,6 +31,9 @@ function apply(settings: Settings): void {
   for (const { key } of SETTINGS) {
     root.toggleAttribute(attributeFor(key), isActive(settings, key));
   }
+  // What CSS cannot do.
+  syncCarousel(isActive(settings, "hideCarousel") || isActive(settings, "hideHomeFeed"));
+  syncAutoplay(isActive(settings, "stopAutoplay"));
 }
 
 function update(settings: Settings): void {

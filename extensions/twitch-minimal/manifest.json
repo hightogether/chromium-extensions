@@ -12,6 +12,12 @@
       "matches": ["https://www.twitch.tv/*"],
       "js": ["content.js"],
       "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["page.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ]
 }
