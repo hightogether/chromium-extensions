@@ -199,6 +199,11 @@ html[data-twm-clean-style] .channel-root--home .channel-root__player--offline > 
   backdrop-filter: var(--twm-image);
 }
 
+/* Mentions in the title of the stream come with their own color. */
+html[data-twm-clean-style] [data-a-target="stream-title"] :is(span, a) {
+  color: inherit !important;
+}
+
 /* Links in running text have no color of their own, so they are underlined. */
 html[data-twm-clean-style] :is(.channel-panels, .about-section, .chat-line__message) a[href^="http"] {
   text-decoration: underline;
