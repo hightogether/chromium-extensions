@@ -9,10 +9,11 @@ A collection of my personal Chrome extensions, written in TypeScript.
 | [clean-amazon](extensions/clean-amazon/README.md) | Only real products: no sponsored items, no AI and no distractions | Amazon (`.es` and `.com`) | 123+ |
 | [clean-search](extensions/clean-search/README.md) | Leaves only real results: no sponsored blocks and no AI answers | Google (`.com` and `.es`), Bing, DuckDuckGo, Brave Search | 123+ |
 | [copy-clean](extensions/copy-clean/README.md) | Copies the link of the page without trackers, alone, as Markdown or with its title | Any site | 123+ |
+| [tab-tidy](extensions/tab-tidy/README.md) | Closes duplicate tabs, groups them by site and saves sessions, with undo | Open tabs | 123+ |
 | [twitch-minimal](extensions/twitch-minimal/README.md) | A calm Twitch: no recommended channels, carousel, filler or chat extras, in a monochrome style | Twitch | 123+ |
 | [youtube-minimal](extensions/youtube-minimal/README.md) | A calm YouTube: no Shorts, filler or autoplay, in a monochrome style | YouTube | 123+ |
 
-Each one has a popup with its settings. Their READMEs list every setting, the main
+Each one has a popup, with its settings if it has any. Their READMEs list every setting, the main
 files and the decisions behind them.
 
 ## Install and build
@@ -57,5 +58,5 @@ dist/             build output, not committed
 3. Add a README and a row to the table above.
 
 Use Manifest V3 and ask for as little as possible: specific sites instead of `<all_urls>`, and
-only the permissions in use. The current ones only need `storage`, except copy-clean, whose README
-explains each of its permissions.
+only the permissions in use. The current ones only need `storage`, except copy-clean and tab-tidy, whose
+READMEs explain each of their permissions.

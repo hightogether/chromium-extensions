@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>tab-tidy</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Tab tidy</h1>
+      <small id="status" role="status"></small>
+    </header>
+    <main id="main">
+      <section id="missing" hidden>
+        <h2>These tabs could not be opened</h2>
+        <div class="card">
+          <ul id="missing-list"></ul>
+          <button type="button" class="row" id="dismiss-missing">Dismiss</button>
+        </div>
+      </section>
+      <div class="card">
+        <button type="button" class="row" id="undo" hidden>Undo<small></small></button>
+        <button type="button" class="row" id="close-duplicates">Close duplicates<small></small></button>
+        <button type="button" class="row" id="group">Group by site<small></small></button>
+        <button type="button" class="row" id="ungroup">Ungroup<small></small></button>
+      </div>
+      <h2><label for="name">Save this window</label></h2>
+      <div class="card">
+        <input id="name" placeholder="Session name" maxlength="80" spellcheck="false" autocomplete="off" />
+        <button type="button" class="row" id="save">Save<small></small></button>
+        <button type="button" class="row" id="save-close">Save and close<small></small></button>
+      </div>
+      <h2>Saved sessions</h2>
+      <div class="card">
+        <ul id="sessions"></ul>
+        <p id="no-sessions" hidden>Nothing saved yet</p>
+      </div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
